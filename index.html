@@ -1004,6 +1004,286 @@ form.addEventListener("submit", function(event) {
 displayPatients();
 
 </script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patient Care | RN Boke</title>
 
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f7f8;
+  color: #20333b;
+}
+
+header {
+  background: #087f8c;
+  color: white;
+  padding: 24px 15px;
+  text-align: center;
+}
+
+header h1 {
+  margin-bottom: 8px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+h2 {
+  color: #087f8c;
+  margin-bottom: 15px;
+}
+
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input {
+  border: 1px solid #ccd9dc;
+}
+
+button {
+  background: #087f8c;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #05636d;
+}
+
+.secondary {
+  background: #e8f3f4;
+  color: #087f8c;
+}
+
+.info {
+  line-height: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #60777c;
+}
+
+.notice {
+  background: #fff5dc;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Patient Care</h1>
+  <p>Quality Care, Compassion and Follow-up</p>
+  <p><strong>RN Boke</strong></p>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <section class="card" id="loginSection">
+    <h2>Client Login</h2>
+    <p>Enter your registered phone number.</p>
+
+    <input
+      type="tel"
+      id="phone"
+      placeholder="e.g. 0712345678"
+    >
+
+    <button onclick="sendDemoOTP()">Send OTP</button>
+
+    <div id="otpArea" class="hidden">
+      <input
+        type="text"
+        id="otp"
+        placeholder="Enter demonstration OTP"
+      >
+      <button onclick="verifyDemoOTP()">Verify OTP</button>
+    </div>
+
+    <p id="loginMessage"></p>
+
+    <div class="notice">
+      Demonstration only: this page does not send a real SMS or verify
+      a client's identity. Real OTP authentication must be connected
+      to a secure backend.
+    </div>
+  </section>
+
+  <!-- CLIENT DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="card">
+      <h2>Welcome to Your Portal</h2>
+      <p class="info">
+        Access your medication and refill information here.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>My Profile</h2>
+      <p class="info">
+        <strong>Phone:</strong>
+        <span id="displayPhone"></span>
+      </p>
+      <p class="info">
+        <strong>Client:</strong> Demonstration client
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>My Medication</h2>
+      <p class="info">
+        <strong>Medication:</strong> Not yet connected
+      </p>
+      <p class="info">
+        <strong>Days supplied:</strong> Not yet connected
+      </p>
+      <p class="info">
+        <strong>Next refill:</strong> Not yet connected
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Medication Refill</h2>
+      <p>Would you like to request a medication refill?</p>
+
+      <button onclick="requestRefill()">
+        Request Medication Refill
+      </button>
+
+      <p id="refillMessage"></p>
+    </div>
+
+    <div class="card">
+      <h2>Contact RN Boke</h2>
+      <p>For assistance, follow-up or medication refill enquiries.</p>
+
+      <button onclick="contactWhatsApp()">
+        Contact via WhatsApp
+      </button>
+    </div>
+
+    <button class="secondary" onclick="logout()">
+      Log Out
+    </button>
+
+  </section>
+</div>
+
+<footer>
+  <p>Patient Care with RN Boke</p>
+  <p>Your Health, Our Priority.</p>
+</footer>
+
+<script>
+let demonstrationOTP = "123456";
+
+function sendDemoOTP() {
+  const phone = document.getElementById("phone").value.trim();
+
+  if (!phone) {
+    document.getElementById("loginMessage").textContent =
+      "Please enter your phone number.";
+    return;
+  }
+
+  document.getElementById("otpArea").classList.remove("hidden");
+
+  document.getElementById("loginMessage").textContent =
+    "Demo mode: use OTP 123456. No SMS has been sent.";
+}
+
+function verifyDemoOTP() {
+  const phone = document.getElementById("phone").value.trim();
+  const otp = document.getElementById("otp").value.trim();
+
+  if (otp !== demonstrationOTP) {
+    document.getElementById("loginMessage").textContent =
+      "Incorrect demonstration OTP.";
+    return;
+  }
+
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("displayPhone").textContent = phone;
+}
+
+function requestRefill() {
+  const phone = document.getElementById("phone").value.trim();
+
+  const message =
+    "Hello RN Boke, I would like to request a medication refill. " +
+    "My registered phone number is " + phone + ".";
+
+  document.getElementById("refillMessage").textContent =
+    "Opening WhatsApp to send your request.";
+
+  window.open(
+    "https://wa.me/254716055034?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function contactWhatsApp() {
+  window.open(
+    "https://wa.me/254716055034?text=" +
+    encodeURIComponent("Hello RN Boke, I need assistance from Patient Care."),
+    "_blank"
+  );
+}
+
+function logout() {
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginSection").classList.remove("hidden");
+  document.getElementById("otpArea").classList.add("hidden");
+  document.getElementById("phone").value = "";
+  document.getElementById("otp").value = "";
+  document.getElementById("loginMessage").textContent = "";
+}
+</script>
+
+</body>
+</html>
 </body>
 </html>
